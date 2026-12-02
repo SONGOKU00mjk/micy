@@ -150,3 +150,8 @@ receiver. On hardware, the following were exercised and read back:
   normally while the app is open.
 - The app never requires root.
 - The protocol is documented in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
+
+## License
+
+Micy is free software, licensed under the **GNU General Public License v3.0 or
+later**. See [`LICENSE`](LICENSE) for the full text.
