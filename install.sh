@@ -141,7 +141,8 @@ if [[ ! -f "$UDEV_RULE" ]]; then
     else
         warn "Skipped the optional udev rule (needs sudo)."
         warn "If Micy cannot open the mouse, run:"
-        warn "  sudo install -m0644 $SRC/packaging/99-micy-mouse.rules $UDEV_RULE"
+        warn "  curl -fsSL https://raw.githubusercontent.com/$REPO/$BRANCH/packaging/99-micy-mouse.rules \\"
+        warn "    | sudo tee $UDEV_RULE >/dev/null"
         warn "  sudo udevadm control --reload-rules && sudo udevadm trigger"
     fi
 fi
