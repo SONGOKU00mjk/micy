@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Micy
+Comment=DPI, polling rate, buttons and performance for ATK A9 mice (Micy)
+Exec=micy
+Icon=micy
+StartupWMClass=Micy
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=mouse;atk;dpi;polling;

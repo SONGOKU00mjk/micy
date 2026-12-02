@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/micy-core",
+    "crates/micy",
+    "crates/micyctl",
+]
+# `cargo run` starts the app; use `-p micyctl` for the CLI.
+default-members = ["crates/micy"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SONGOKU00mjk/micy"
+homepage = "https://github.com/SONGOKU00mjk/micy"
+rust-version = "1.85"
+
+[workspace.dependencies]
+micy-core = { path = "crates/micy-core" }
+libc = "0.2"
+thiserror = "2"
+eframe = "0.38"
+egui = "0.38"
+
+[profile.release]
+lto = "thin"
+strip = true

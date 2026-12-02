@@ -1,0 +1,5 @@
+# Micy configures ATK A9-series mice. Let the active seat user open the
+# vendor HID collection
+# without root. The configuration interface is the 0xff05 collection on
+# /dev/hidraw*, shared by the 373b:1216 receiver.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", MODE="0660", TAG+="uaccess"
