@@ -13,5 +13,9 @@ path = "src/main.rs"
 
 [dependencies]
 micy-core.workspace = true
-eframe.workspace = true
+micy-render.workspace = true
 egui.workspace = true
+egui-winit = { workspace = true, default-features = false, features = ["wayland", "x11"] }
+winit.workspace = true
+softbuffer = { workspace = true, default-features = false, features = ["wayland", "wayland-dlopen", "x11", "x11-dlopen"] }
+bytemuck.workspace = true

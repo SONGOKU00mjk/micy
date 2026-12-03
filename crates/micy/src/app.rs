@@ -2,13 +2,13 @@
 
 use std::time::{Duration, Instant};
 
-use micy_core::device::Device;
-use micy_core::protocol::*;
-use micy_core::{KeyAction, Snapshot};
 use egui::{
     Align, Align2, Color32, CornerRadius, FontId, Layout, Pos2, Rect, RichText, Sense, Shape,
     Stroke, StrokeKind, Ui, Vec2,
 };
+use micy_core::device::Device;
+use micy_core::protocol::*;
+use micy_core::{KeyAction, Snapshot};
 
 use crate::theme::{self, *};
 
@@ -143,8 +143,8 @@ pub struct Micy {
 }
 
 impl Micy {
-    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        theme::install(&cc.egui_ctx);
+    pub fn new(ctx: &egui::Context) -> Self {
+        theme::install(ctx);
         let mut app = Self {
             device: None,
             snapshot: None,
@@ -1525,8 +1525,8 @@ impl Micy {
     }
 }
 
-impl eframe::App for Micy {
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+impl Micy {
+    pub fn ui(&mut self, ui: &mut Ui) {
         let asleep = self
             .snapshot
             .as_ref()

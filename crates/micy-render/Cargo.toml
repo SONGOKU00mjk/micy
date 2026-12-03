@@ -1,0 +1,23 @@
+[package]
+name = "micy-render"
+description = "CPU rasterizer for egui, vendored from egui_software_backend"
+version.workspace = true
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["std"]
+std = []
+
+[lib]
+name = "micy_render"
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+ahash = { version = "0.8", default-features = false, features = ["no-rng", "std"] }
+constify = "0.0.1"
+egui.workspace = true
+strength_reduce = "0.2.4"

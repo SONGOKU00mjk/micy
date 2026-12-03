@@ -50,6 +50,8 @@ full path.
 - **Performance** — lift-off distance, debounce, sleep timeout, motion sync,
   ripple control, angle snapping, sensor mode.
 - **Device** — model, CID/MID, sensor, firmware, link type, node path.
+- **Light** — the window is rasterized on the CPU, so Micy uses roughly 40 MB
+  of memory, starts quickly, and never loads a GPU driver.
 
 The app is deliberately honest about hardware limits: features the model does
 not expose (per-stage RGB, far-distance mode, Competitive Max) are shown as
@@ -123,8 +125,9 @@ only the mouse itself can produce.
 
 ```
 crates/micy-core   protocol codec, model table, HID discovery, device I/O
+crates/micy-render CPU rasterizer for egui (vendored, MIT OR Apache-2.0)
 crates/micyctl     scriptable command-line client
-crates/micy        egui desktop application
+crates/micy        egui desktop application and winit/softbuffer runner
 packaging          udev rule, desktop entry and icon
 docs/PROTOCOL.md   the wire protocol, as verified on hardware
 install.sh         the installer used by the one-liner above
@@ -155,3 +158,7 @@ receiver. On hardware, the following were exercised and read back:
 
 Micy is free software, licensed under the **GNU General Public License v3.0 or
 later**. See [`LICENSE`](LICENSE) for the full text.
+
+The CPU rasterizer in `crates/micy-render` is vendored from
+`egui_software_backend` by DGriffin91 and remains dual-licensed MIT OR
+Apache-2.0; see that directory for the license files and attribution.

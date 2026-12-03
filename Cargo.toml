@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/micy-core",
+    "crates/micy-render",
     "crates/micy",
     "crates/micyctl",
 ]
@@ -13,16 +14,24 @@ version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/SONGOKU00mjk/micy"
-homepage = "https://github.com/SONGOKU00mjk/micy"
 rust-version = "1.85"
 
 [workspace.dependencies]
 micy-core = { path = "crates/micy-core" }
+micy-render = { path = "crates/micy-render" }
 libc = "0.2"
 thiserror = "2"
-eframe = "0.38"
+# glow (OpenGL) instead of the default wgpu backend: wgpu alone costs well over
+# 100 MB of RSS for a window this simple.
 egui = "0.38"
+egui-winit = { version = "0.38", default-features = false }
+winit = "0.30"
+softbuffer = { version = "0.4", default-features = false }
+bytemuck = "1"
 
 [profile.release]
-lto = "thin"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
 strip = true
